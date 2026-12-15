@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useI18n } from "@/i18n/client";
 import { photos } from "@/data/photos";
 import styles from "./Territory.module.css";
 
 const images = [
-  photos.poolWide,
+  photos.pool1,
   photos.saunaJacuzziContrast,
   photos.spaBathCandles,
-  photos.banquetGold,
+  photos.atticDining1,
   photos.tennisCourt,
   photos.kidsPoolJacuzzi,
 ];
@@ -18,9 +18,27 @@ const images = [
 export default function Territory() {
   const { t } = useI18n();
   const [active, setActive] = useState(0);
+  const section = useRef<HTMLElement>(null);
+  // Every service photo starts loading about two screens before the section,
+  // so hovering a service never shows an empty or blurred frame.
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200% 0px" },
+    );
+    io.observe(section.current!);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section id="territory" className={styles.section} aria-labelledby="territory-title">
+    <section ref={section} id="territory" className={styles.section} aria-labelledby="territory-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.head}>
           <h2 id="territory-title" className="h2">
@@ -32,7 +50,7 @@ export default function Territory() {
         <div className={styles.stage} aria-hidden="true">
           {images.map((src, i) => (
             <div key={src.src} className={styles.frame} data-active={i === active || undefined}>
-              <Image placeholder="blur" src={src} alt="" fill sizes="(min-width: 1200px) 44vw, 0px" />
+              <Image placeholder="blur" src={src} alt="" fill quality={80} loading={near ? "eager" : "lazy"} sizes="(min-width: 1200px) 44vw, 0px" />
             </div>
           ))}
         </div>
@@ -48,7 +66,7 @@ export default function Territory() {
               tabIndex={0}
             >
               <div className={styles.thumb}>
-                <Image placeholder="blur" src={images[i]} alt="" fill sizes="(min-width: 1200px) 0px, (min-width: 768px) 40vw, 92vw" />
+                <Image placeholder="blur" src={images[i]} alt="" fill quality={80} loading={near ? "eager" : "lazy"} sizes="(min-width: 1200px) 0px, (min-width: 768px) 40vw, 92vw" />
               </div>
               <h3 className={styles.title}>{item.title}</h3>
               <p className={styles.text}>{item.text}</p>

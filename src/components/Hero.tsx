@@ -105,6 +105,7 @@ export default function Hero() {
           alt=""
           fill
           preload
+          quality={80}
           placeholder="blur"
           sizes="100vw"
         />

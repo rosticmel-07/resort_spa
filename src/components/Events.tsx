@@ -39,7 +39,7 @@ export default function Events() {
             <Image src={photos.banquetWhite} alt="" fill placeholder="blur" sizes="(min-width: 1200px) 20vw, 50vw" />
           </Parallax>
           <Parallax className={styles.small} amount={18}>
-            <Image src={photos.atticDining1} alt="" fill placeholder="blur" sizes="(min-width: 1200px) 20vw, 50vw" />
+            <Image src={photos.conferenceTop} alt="" fill placeholder="blur" sizes="(min-width: 1200px) 20vw, 50vw" />
           </Parallax>
         </div>
       </div>
