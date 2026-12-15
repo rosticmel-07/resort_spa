@@ -240,3 +240,15 @@ a.cell:focus-visible {
     height: 64px;
   }
 }
+
+/* Thirteen categories: smaller names so the rows stay compact on phones */
+@media (max-width: 767px) {
+  .room {
+    font-size: 0.875rem;
+    padding-right: 8px;
+  }
+
+  .room small {
+    font-size: 0.6875rem;
+  }
+}

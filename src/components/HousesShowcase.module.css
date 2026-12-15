@@ -236,3 +236,7 @@
     overflow-x: auto;
   }
 }
+
+.all {
+  align-self: flex-start;
+}

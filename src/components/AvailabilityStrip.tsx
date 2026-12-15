@@ -63,7 +63,10 @@ export default function AvailabilityStrip() {
                 <div key={h.slug} className={styles.row} role="row">
                   <Link href={`/${locale}/rooms/${h.slug}`} className={styles.room} role="rowheader">
                     {h.name[locale]}
-                    <small>{t.rooms.guests(h.guests)}</small>
+                    <small>
+                      {t.rooms.guests(h.guests)}
+                      {h.building ? ` · ${t.rooms.building(h.building)}` : ""}
+                    </small>
                   </Link>
                   {days.map((d) => {
                     const busy = isNightBooked(d, booked);

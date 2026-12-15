@@ -140,3 +140,17 @@
     display: none;
   }
 }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.all {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

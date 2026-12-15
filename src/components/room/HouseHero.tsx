@@ -36,7 +36,7 @@ export default function HouseHero({ slug }: { slug: RoomSlug }) {
   const facts = [
     { label: t.room.facts.guests, value: String(room.guests) },
     { label: t.room.facts.bedrooms, value: String(room.bedrooms) },
-    { label: t.room.facts.area, value: t.rooms.area(room.area) },
+    ...(room.building ? [{ label: t.room.facts.building, value: `№${room.building}` }] : []),
     { label: t.room.facts.price, value: `${t.rooms.from} ${formatPrice(room.priceWeekday, locale)} ${t.currency}` },
   ];
 
@@ -48,7 +48,7 @@ export default function HouseHero({ slug }: { slug: RoomSlug }) {
       </div>
 
       <div className={`container ${styles.content}`}>
-        <Link href={`/${locale}#rooms`} className={styles.back} data-fade>
+        <Link href={`/${locale}/rooms`} className={styles.back} data-fade>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>

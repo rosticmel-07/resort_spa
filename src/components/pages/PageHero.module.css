@@ -1,0 +1,89 @@
+.hero {
+  position: relative;
+  min-height: min(72svh, 760px);
+  display: flex;
+  align-items: flex-end;
+  color: var(--fog);
+  background: var(--spruce);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.photo {
+  object-fit: cover;
+  animation: settle 2.4s var(--ease-out) both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(19, 32, 27, 0.55) 0%, rgba(19, 32, 27, 0) 28%),
+    linear-gradient(0deg, rgba(19, 32, 27, 0.88) 0%, rgba(19, 32, 27, 0.3) 55%, rgba(19, 32, 27, 0) 85%);
+}
+
+.content {
+  display: grid;
+  gap: 20px;
+  padding-top: calc(var(--header-h) + 64px);
+  padding-bottom: clamp(32px, 6vh, 64px);
+}
+
+.content > * {
+  animation: rise 1.1s var(--ease-out) both;
+}
+
+.content > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.content > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.kicker {
+  font-size: var(--fs-small);
+  color: rgba(228, 231, 225, 0.8);
+}
+
+.title {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-hero);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 52ch;
+  font-size: 1.125rem;
+  color: rgba(228, 231, 225, 0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .content > * {
+    animation: none;
+  }
+}

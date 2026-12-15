@@ -6,7 +6,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useI18n, formatPrice } from "@/i18n/client";
-import { rooms } from "@/data/rooms";
+import { featuredRooms, rooms } from "@/data/rooms";
 import styles from "./HousesShowcase.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -85,9 +85,12 @@ export default function HousesShowcase() {
               {t.rooms.title}
             </h2>
             <p className={styles.lead}>{t.rooms.lead}</p>
+            <Link href={`/${locale}/rooms`} className={`btn btn--light ${styles.all}`}>
+              {t.rooms.allCount(rooms.length)}
+            </Link>
           </header>
 
-          {rooms.map((h) => (
+          {featuredRooms.map((h) => (
             <article key={h.slug} className={styles.card}>
               <Link
                 href={`/${locale}/rooms/${h.slug}`}
@@ -115,7 +118,7 @@ export default function HousesShowcase() {
                 <ul className={styles.specs}>
                   <li>{t.rooms.guests(h.guests)}</li>
                   <li>{t.rooms.bedrooms(h.bedrooms)}</li>
-                  <li>{t.rooms.area(h.area)}</li>
+                  {h.building && <li>{t.rooms.building(h.building)}</li>}
                 </ul>
                 <p className={styles.price}>
                   {t.rooms.from}{" "}

@@ -1,0 +1,89 @@
+.section {
+  padding-block: calc(var(--section) / 2);
+  scroll-margin-top: var(--header-h);
+}
+
+.section:first-of-type {
+  padding-top: var(--section);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.index {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-small);
+  color: var(--alpen-deep);
+}
+
+.lead {
+  max-width: 48ch;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.points {
+  display: grid;
+  width: 100%;
+  max-width: 520px;
+  border-top: 1px solid var(--line);
+}
+
+.points li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+}
+
+.photo:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Two photos in all: the second one becomes a wide strip */
+.photo:nth-child(2):last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 5 / 2;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 6vw;
+  }
+
+  .section[data-flip] .grid {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .section[data-flip] .text {
+    order: 2;
+  }
+
+  .mosaic {
+    gap: 16px;
+  }
+}

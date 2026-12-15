@@ -37,9 +37,9 @@ export default function Header() {
 
   const home = `/${locale}`;
   const links = [
-    { href: `${home}#rooms`, label: t.nav.rooms },
-    { href: `${home}#availability`, label: t.nav.availability },
-    { href: `${home}#territory`, label: t.nav.territory },
+    { href: `${home}/rooms`, label: t.nav.rooms },
+    { href: `${home}/services`, label: t.nav.territory },
+    { href: `${home}/activities`, label: t.nav.activities },
     { href: `${home}#events`, label: t.nav.events },
     { href: `${home}#location`, label: t.nav.location },
   ];
@@ -59,11 +59,17 @@ export default function Header() {
           </Link>
 
           <nav className={styles.nav} aria-label={t.nav.menu}>
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className={styles.link}>
-                {l.label}
-              </a>
-            ))}
+            {links.map((l) =>
+              l.href.includes("#") ? (
+                <a key={l.href} href={l.href} className={styles.link}>
+                  {l.label}
+                </a>
+              ) : (
+                <Link key={l.href} href={l.href} className={styles.link}>
+                  {l.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className={styles.actions}>
@@ -88,18 +94,21 @@ export default function Header() {
 
       <div id="mobile-menu" className={styles.menu} data-open={open || undefined} aria-hidden={!open}>
         <nav className={styles.menuNav}>
-          {links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={styles.menuLink}
-              style={{ transitionDelay: open ? `${0.15 + i * 0.06}s` : "0s" }}
-              tabIndex={open ? 0 : -1}
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </a>
-          ))}
+          {links.map((l, i) => {
+            const Tag = l.href.includes("#") ? "a" : Link;
+            return (
+              <Tag
+                key={l.href}
+                href={l.href}
+                className={styles.menuLink}
+                style={{ transitionDelay: open ? `${0.15 + i * 0.06}s` : "0s" }}
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </Tag>
+            );
+          })}
         </nav>
         <div className={styles.menuFoot}>
           <a href={`tel:${t.footer.phone.replace(/\s/g, "")}`} tabIndex={open ? 0 : -1}>

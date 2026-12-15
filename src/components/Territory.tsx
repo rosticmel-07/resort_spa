@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useI18n } from "@/i18n/client";
 import { photos } from "@/data/photos";
 import styles from "./Territory.module.css";
@@ -16,7 +17,7 @@ const images = [
 ];
 
 export default function Territory() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [active, setActive] = useState(0);
   const section = useRef<HTMLElement>(null);
   // Every service photo starts loading about two screens before the section,
@@ -44,7 +45,12 @@ export default function Territory() {
           <h2 id="territory-title" className="h2">
             {t.territory.title}
           </h2>
-          <p className={styles.lead}>{t.territory.lead}</p>
+          <div className={styles.intro}>
+            <p className={styles.lead}>{t.territory.lead}</p>
+            <Link href={`/${locale}/services`} className="btn">
+              {t.territory.more}
+            </Link>
+          </div>
         </div>
 
         <div className={styles.stage} aria-hidden="true">

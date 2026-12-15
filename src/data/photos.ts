@@ -1,11 +1,12 @@
-// Photos of RESORT & SPA НОЦ «Карпати» sent by the client; room-* are temporary stock photos
-// until the client sends photos of the rooms. Next.js serves them resized (WebP) with a blurred placeholder.
+// Photos of RESORT & SPA НОЦ «Карпати» sent by the client (small ones were AI-upscaled).
+// Room photos live in roomPhotos.ts. Next.js serves them resized (WebP) with a blurred placeholder.
 import aerialAutumn from "@/assets/photos/aerial-autumn.jpg";
 import alleyBenches from "@/assets/photos/alley-benches.jpg";
 import atticDining1 from "@/assets/photos/attic-dining-1.jpg";
 import atticDining2 from "@/assets/photos/attic-dining-2.jpg";
 import balconyCappuccino from "@/assets/photos/balcony-cappuccino.jpg";
 import balconyCoffeeView from "@/assets/photos/balcony-coffee-view.jpg";
+import balconyWinterView from "@/assets/photos/balcony-winter-view.jpg";
 import banquetGold from "@/assets/photos/banquet-gold.jpg";
 import banquetWhite from "@/assets/photos/banquet-white.jpg";
 import buildingGardenBench from "@/assets/photos/building-garden-bench.jpg";
@@ -35,15 +36,6 @@ import rainbowMountains from "@/assets/photos/rainbow-mountains.jpg";
 import reception from "@/assets/photos/reception.jpg";
 import restaurantHall2 from "@/assets/photos/restaurant-hall-2.jpg";
 import restaurantHall from "@/assets/photos/restaurant-hall.jpg";
-import roomApart2 from "@/assets/photos/room-apart-2.jpg";
-import roomApart from "@/assets/photos/room-apart.jpg";
-import roomDetail from "@/assets/photos/room-detail.jpg";
-import roomFamilyLiving from "@/assets/photos/room-family-living.jpg";
-import roomFamily from "@/assets/photos/room-family.jpg";
-import roomJunior from "@/assets/photos/room-junior.jpg";
-import roomLux from "@/assets/photos/room-lux.jpg";
-import roomStandard from "@/assets/photos/room-standard.jpg";
-import roomTwin from "@/assets/photos/room-twin.jpg";
 import saunaContrastPool from "@/assets/photos/sauna-contrast-pool.jpg";
 import saunaJacuzziContrast from "@/assets/photos/sauna-jacuzzi-contrast.jpg";
 import spaBathCandles from "@/assets/photos/spa-bath-candles.jpg";
@@ -66,6 +58,7 @@ export const photos = {
   atticDining2,
   balconyCappuccino,
   balconyCoffeeView,
+  balconyWinterView,
   banquetGold,
   banquetWhite,
   buildingGardenBench,
@@ -95,15 +88,6 @@ export const photos = {
   reception,
   restaurantHall2,
   restaurantHall,
-  roomApart2,
-  roomApart,
-  roomDetail,
-  roomFamilyLiving,
-  roomFamily,
-  roomJunior,
-  roomLux,
-  roomStandard,
-  roomTwin,
   saunaContrastPool,
   saunaJacuzziContrast,
   spaBathCandles,

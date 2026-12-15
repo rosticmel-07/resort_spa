@@ -41,19 +41,20 @@ type Store = Record<RoomSlug, Range[]>; // one range = one booked room
 const g = globalThis as unknown as { __karpatyDemo?: Store };
 
 function store(): Store {
-  if (!g.__karpatyDemo) {
+  // Rebuilt when the list of room categories changes (the store outlives hot reloads in dev).
+  if (!g.__karpatyDemo || rooms.some((r) => !g.__karpatyDemo![r.slug])) {
     const t = today();
     const r = (a: number, b: number): Range => ({ from: addDays(t, a), to: addDays(t, b) });
     // Busier weekends and a fully booked stretch in each category, so the calendar shows both states.
     const s = {} as Store;
-    for (const room of rooms) {
+    for (const [index, room] of rooms.entries()) {
       const list: Range[] = [];
       for (let w = 0; w < 10; w++) {
         const fri = w * 7 + ((5 - new Date().getDay() + 7) % 7);
         const busy = Math.min(room.total, Math.max(1, Math.round(room.total * (w % 3 === 0 ? 1 : 0.6))));
         for (let i = 0; i < busy; i++) list.push(r(fri, fri + 2));
       }
-      const full = room.slug === "apartment" ? 3 : room.slug === "suite" ? 9 : 12;
+      const full = 3 + ((index * 5) % 13);
       for (let i = 0; i < room.total; i++) list.push(r(full, full + 3));
       list.push(r(1, 4), r(2, 6));
       s[room.slug] = list;

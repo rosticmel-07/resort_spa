@@ -164,3 +164,9 @@
     transform: translateX(12px);
   }
 }
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}

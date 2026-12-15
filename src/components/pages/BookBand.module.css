@@ -1,0 +1,36 @@
+.band {
+  padding-block: var(--section);
+  background: var(--spruce);
+  color: var(--fog);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.inner {
+  display: grid;
+  gap: 32px;
+}
+
+.inner h2 {
+  max-width: 18ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.phone {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 1200px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}

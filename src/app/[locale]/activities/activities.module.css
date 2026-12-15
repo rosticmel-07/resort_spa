@@ -1,0 +1,180 @@
+.onSite {
+  padding-block: var(--section);
+}
+
+.cards {
+  display: grid;
+  gap: 40px 24px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.cardPhoto {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+}
+
+.cardPhoto img,
+.nearbyPhoto img,
+.seasonPhoto img {
+  object-fit: cover;
+}
+
+.card h3,
+.season h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.card p,
+.season p {
+  max-width: 40ch;
+  color: var(--ink-soft);
+}
+
+/* Phones: the six cards become one row to swipe */
+@media (max-width: 767px) {
+  .cards {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Nearby: dark block with the waterfall */
+.nearby {
+  padding-block: var(--section);
+  background: var(--spruce);
+  color: var(--fog);
+}
+
+.nearbyGrid {
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.nearbyText {
+  display: grid;
+  gap: 24px;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  color: rgba(228, 231, 225, 0.75);
+}
+
+.places {
+  display: grid;
+  margin-top: 8px;
+  border-top: 1px solid var(--line-light);
+}
+
+.places > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.places dt {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  letter-spacing: -0.03em;
+}
+
+.places small {
+  max-width: 44ch;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  color: rgba(228, 231, 225, 0.65);
+}
+
+.places dd {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--alpen);
+}
+
+.nearbyPhoto {
+  aspect-ratio: 4 / 3;
+}
+
+/* Seasons */
+.seasons {
+  padding-block: var(--section);
+}
+
+.seasonGrid {
+  display: grid;
+  gap: 40px 24px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.season {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.seasonPhoto {
+  aspect-ratio: 16 / 11;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .cards,
+  .seasonGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px 32px;
+  }
+
+  .nearbyGrid {
+    grid-template-columns: 6fr 5fr;
+    align-items: center;
+    gap: 6vw;
+  }
+
+  .nearbyPhoto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .seasonGrid {
+    gap: 32px;
+  }
+}

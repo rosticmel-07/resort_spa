@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useI18n } from "@/i18n/client";
-import { rooms } from "@/data/rooms";
+import { featuredRooms } from "@/data/rooms";
 import { Logo } from "./Header";
 import styles from "./Footer.module.css";
 
@@ -29,11 +29,30 @@ export default function Footer() {
 
           <div className={styles.col}>
             <h2 className={styles.heading}>{t.nav.rooms}</h2>
-            {rooms.map((h) => (
+            {featuredRooms.map((h) => (
               <Link key={h.slug} href={`${home}/rooms/${h.slug}`} className={styles.link}>
                 {h.name[locale]}
               </Link>
             ))}
+            <Link href={`${home}/rooms`} className={styles.link}>
+              {t.rooms.all}
+            </Link>
+          </div>
+
+          <div className={styles.col}>
+            <h2 className={styles.heading}>{t.brand}</h2>
+            <Link href={`${home}/services`} className={styles.link}>
+              {t.nav.territory}
+            </Link>
+            <Link href={`${home}/activities`} className={styles.link}>
+              {t.nav.activities}
+            </Link>
+            <Link href={`${home}#events`} className={styles.link}>
+              {t.nav.events}
+            </Link>
+            <Link href={`${home}#location`} className={styles.link}>
+              {t.nav.location}
+            </Link>
           </div>
 
           <div className={styles.col}>

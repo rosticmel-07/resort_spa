@@ -27,7 +27,7 @@ export default function SearchBar({ className }: { className?: string }) {
   const wide = useMedia("(min-width: 768px)");
   const { data } = useAvailability();
 
-  const [room, setHouse] = useState<RoomSlug>("standard");
+  const [room, setHouse] = useState<RoomSlug>("standard-renovated");
   const [dates, setDates] = useState<DateValue>({});
   const [guests, setGuests] = useState(2);
   const [open, setOpen] = useState(false);
@@ -71,6 +71,7 @@ export default function SearchBar({ className }: { className?: string }) {
             {rooms.map((h) => (
               <option key={h.slug} value={h.slug}>
                 {h.name[locale]}
+                {h.building ? `, ${t.rooms.building(h.building)}` : ""}
               </option>
             ))}
           </select>
