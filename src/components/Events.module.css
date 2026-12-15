@@ -1,0 +1,92 @@
+.section {
+  padding-block: var(--section);
+  background: var(--spruce);
+  color: var(--fog);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  color: rgba(228, 231, 225, 0.75);
+}
+
+.halls {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--line-light);
+}
+
+.halls > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.halls dt {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  letter-spacing: -0.03em;
+}
+
+.halls dd {
+  color: rgba(228, 231, 225, 0.65);
+  text-align: right;
+  font-size: 0.9375rem;
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.big {
+  grid-column: 1 / -1;
+  aspect-ratio: 1;
+}
+
+.small {
+  aspect-ratio: 4 / 3;
+}
+
+.mosaic img {
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .big {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 6vw;
+  }
+
+  .mosaic {
+    gap: 16px;
+  }
+
+  .big {
+    aspect-ratio: 4 / 3;
+  }
+}

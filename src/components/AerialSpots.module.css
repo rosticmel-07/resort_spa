@@ -1,0 +1,251 @@
+.section {
+  padding-block: var(--section);
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+/* Phones and tablets: title, text, photo, then the card for the tapped point */
+.text {
+  display: contents;
+}
+
+.lead {
+  max-width: 44ch;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px clamp(20px, 4vw, 40px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  letter-spacing: -0.03em;
+}
+
+.facts dd {
+  font-size: 0.8125rem;
+  color: var(--granite);
+  max-width: 16ch;
+  line-height: 1.35;
+}
+
+.photoWrap {
+  order: 1;
+  display: grid;
+  gap: 12px;
+  margin: 8px calc(var(--gutter) * -1) 0;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1241 / 812;
+  overflow: hidden;
+}
+
+.parallax {
+  position: absolute !important;
+  inset: 0;
+}
+
+.parallax img {
+  object-fit: cover;
+}
+
+.hint {
+  padding-inline: var(--gutter);
+  font-size: var(--fs-small);
+  color: var(--granite);
+}
+
+.card {
+  order: 2;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  animation: card-in 0.6s var(--ease-out);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.cardPhoto {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cardPhoto img {
+  object-fit: cover;
+}
+
+.cardBody {
+  display: grid;
+  gap: 6px;
+}
+
+.cardBody h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.cardBody p {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.cardLink {
+  justify-self: start;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hotspots */
+.spot {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  transform: translate(-13px, -50%);
+}
+
+.spot[data-active] {
+  z-index: 2;
+}
+
+.dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fog);
+  box-shadow: 0 0 0 3px rgba(19, 32, 27, 0.45);
+  transition:
+    background-color 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+.spot[data-active] .dot {
+  background: var(--alpen);
+  transform: scale(1.2);
+}
+
+.spot[data-active] .dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--alpen);
+  animation: ping 1.8s var(--ease-out) infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.label {
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(19, 32, 27, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--fog);
+  font-size: 0.75rem;
+  transition: background-color 0.3s;
+}
+
+.spot[data-active] .label {
+  background: var(--fog);
+  color: var(--spruce);
+}
+
+@media (max-width: 767px) {
+  .spot:not([data-active]) .label {
+    display: none;
+  }
+
+  .spot {
+    padding: 10px;
+    transform: translate(-17px, -50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .photoWrap {
+    margin-inline: 0;
+  }
+
+  .photo {
+    border-radius: 24px;
+  }
+
+  .hint {
+    padding-inline: 0;
+  }
+
+  .card {
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: 4fr 8fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .photoWrap {
+    margin-top: 0;
+  }
+
+  .card {
+    grid-template-columns: 120px 1fr;
+    margin-top: 8px;
+  }
+
+  .cardPhoto {
+    aspect-ratio: 3 / 4;
+  }
+}
