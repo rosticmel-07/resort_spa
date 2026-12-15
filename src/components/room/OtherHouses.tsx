@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useI18n, formatPrice } from "@/i18n/client";
 import { rooms, type RoomSlug } from "@/data/rooms";
+import { useSlider } from "../useSlider";
 import styles from "./OtherHouses.module.css";
 
 export default function OtherHouses({ slug }: { slug: RoomSlug }) {
   const { t, locale } = useI18n();
   const others = rooms.filter((h) => h.slug !== slug);
+  const [track, slide] = useSlider<HTMLDivElement>();
 
   return (
     <section className={styles.section} aria-labelledby="other-title">
@@ -16,7 +18,7 @@ export default function OtherHouses({ slug }: { slug: RoomSlug }) {
         <h2 id="other-title" className="h2">
           {t.room.other}
         </h2>
-        <div className={styles.grid}>
+        <div ref={track} className={styles.grid}>
           {others.map((h) => {
             const href = `/${locale}/rooms/${h.slug}`;
             return (
@@ -44,6 +46,10 @@ export default function OtherHouses({ slug }: { slug: RoomSlug }) {
             );
           })}
         </div>
+        <p className={styles.meter} aria-hidden="true">
+          {slide + 1} / {others.length}
+          <i style={{ ["--p" as string]: (slide + 1) / others.length }} />
+        </p>
       </div>
     </section>
   );

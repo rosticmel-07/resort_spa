@@ -70,3 +70,73 @@
     gap: 24px;
   }
 }
+
+/* Phones: one row to swipe instead of a long column. The next card peeks in from the right. */
+@media (max-width: 767px) {
+  .grid {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    align-content: start;
+  }
+
+  /* Name and price on two lines, so every card in the row has the same height */
+  .meta {
+    display: grid;
+    gap: 4px;
+  }
+}
+
+/* Phones: position in the swipe slider */
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--granite);
+}
+
+.meter i {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.meter i::after {
+  content: "";
+  position: absolute;
+  inset: -0.5px 0;
+  background: var(--ink);
+  transform-origin: left;
+  transform: scaleX(var(--p));
+  transition: transform 0.5s var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .meter {
+    display: none;
+  }
+}

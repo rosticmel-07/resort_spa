@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/i18n/client";
 import { roomBySlug, type RoomSlug } from "@/data/rooms";
 import Parallax from "../Parallax";
+import { useSlider } from "../useSlider";
 import styles from "./HouseGallery.module.css";
 
 export default function HouseGallery({ slug }: { slug: RoomSlug }) {
@@ -13,6 +14,8 @@ export default function HouseGallery({ slug }: { slug: RoomSlug }) {
   const room = roomBySlug(slug)!;
   const images = room.gallery;
   const [open, setOpen] = useState<number | null>(null);
+  const [track, slide] = useSlider<HTMLDivElement>();
+  const swipeX = useRef<number | null>(null);
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
@@ -45,7 +48,7 @@ export default function HouseGallery({ slug }: { slug: RoomSlug }) {
         <h2 id="gallery-title" className="visually-hidden">
           {t.room.gallery}
         </h2>
-        <div className={styles.grid}>
+        <div ref={track} className={styles.grid}>
           {images.map((src, i) => (
             <button key={src.src} type="button" className={styles.item} onClick={() => setOpen(i)} aria-label={label(i)}>
               <Parallax className={styles.frame} amount={10}>
@@ -54,11 +57,27 @@ export default function HouseGallery({ slug }: { slug: RoomSlug }) {
             </button>
           ))}
         </div>
+        <p className={styles.meter} aria-hidden="true">
+          {slide + 1} / {images.length}
+          <i style={{ ["--p" as string]: (slide + 1) / images.length }} />
+        </p>
       </div>
 
       {open !== null &&
         createPortal(
-          <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={label(open)}>
+          <div
+            className={styles.lightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label(open)}
+            onTouchStart={(e) => (swipeX.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (swipeX.current === null) return;
+              const dx = e.changedTouches[0].clientX - swipeX.current;
+              swipeX.current = null;
+              if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+            }}
+          >
             <button type="button" className={styles.backdrop} onClick={close} aria-label={t.nav.close} />
             <div className={styles.stage}>
               <Image placeholder="blur" key={images[open].src} src={images[open]} alt="" fill sizes="100vw" className={styles.big} />
