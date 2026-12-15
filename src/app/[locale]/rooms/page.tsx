@@ -24,8 +24,8 @@ export default async function RoomsPage({ params }: PageProps<"/[locale]/rooms">
         kicker={t.hero.place}
         title={t.rooms.page.title}
         lead={t.rooms.page.lead}
-        photo={photos.balconyWinterView}
-        position="50% 35%"
+        photo={photos.valleyWinter}
+        position="50% 60%"
       />
       <RoomsIndex />
     </>

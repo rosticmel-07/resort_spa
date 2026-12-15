@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import AerialSpots from "@/components/AerialSpots";
 import HousesShowcase from "@/components/HousesShowcase";
-import AvailabilityStrip from "@/components/AvailabilityStrip";
+import AvailabilityFinder from "@/components/AvailabilityFinder";
 import Territory from "@/components/Territory";
 import Events from "@/components/Events";
 import Location from "@/components/Location";
@@ -14,7 +14,7 @@ export default function HomePage() {
       <Hero />
       <AerialSpots />
       <HousesShowcase />
-      <AvailabilityStrip />
+      <AvailabilityFinder />
       <Territory />
       <Events />
       <Location />

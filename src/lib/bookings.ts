@@ -38,11 +38,11 @@ const HORIZON_DAYS = 180;
 /* ---------- Demo store ---------- */
 
 type Store = Record<RoomSlug, Range[]>; // one range = one booked room
-const g = globalThis as unknown as { __karpatyDemo?: Store };
+const g = globalThis as unknown as { __karpatyDemo3?: Store };
 
 function store(): Store {
   // Rebuilt when the list of room categories changes (the store outlives hot reloads in dev).
-  if (!g.__karpatyDemo || rooms.some((r) => !g.__karpatyDemo![r.slug])) {
+  if (!g.__karpatyDemo3 || rooms.some((r) => !g.__karpatyDemo3![r.slug])) {
     const t = today();
     const r = (a: number, b: number): Range => ({ from: addDays(t, a), to: addDays(t, b) });
     // Busier weekends and a fully booked stretch in each category, so the calendar shows both states.
@@ -51,17 +51,20 @@ function store(): Store {
       const list: Range[] = [];
       for (let w = 0; w < 10; w++) {
         const fri = w * 7 + ((5 - new Date().getDay() + 7) % 7);
-        const busy = Math.min(room.total, Math.max(1, Math.round(room.total * (w % 3 === 0 ? 1 : 0.6))));
+        // Weekends are busier; now and then a category sells out, so the list shows every state.
+        const share = [0.5, 0.75, 0.35, 0.6][(index + w) % 4];
+        const busy = (index + w) % 5 === 0 ? room.total : Math.floor(room.total * share);
         for (let i = 0; i < busy; i++) list.push(r(fri, fri + 2));
       }
-      const full = 3 + ((index * 5) % 13);
-      for (let i = 0; i < room.total; i++) list.push(r(full, full + 3));
-      list.push(r(1, 4), r(2, 6));
+      // A sold-out Monday to Thursday in one of the coming weeks, and one room taken on weekdays.
+      const monday = ((8 - new Date().getDay()) % 7 || 7) + 7 * (1 + (index % 3));
+      for (let i = 0; i < room.total; i++) list.push(r(monday, monday + 3));
+      if (room.total >= 4) list.push(r(1, 3));
       s[room.slug] = list;
     }
-    g.__karpatyDemo = s;
+    g.__karpatyDemo3 = s;
   }
-  return g.__karpatyDemo;
+  return g.__karpatyDemo3;
 }
 
 const bookedOn = (list: Range[], night: ISODate) => list.filter((b) => b.from <= night && night < b.to).length;

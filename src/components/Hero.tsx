@@ -101,7 +101,7 @@ export default function Hero() {
       <div className={styles.media}>
         <Image
           className={styles.photo}
-          src={photos.aerialAutumn}
+          src={photos.heroWinter}
           alt=""
           fill
           preload

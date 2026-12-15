@@ -18,7 +18,7 @@
 
 .photo {
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 50%;
   will-change: transform;
 }
 

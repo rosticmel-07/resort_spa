@@ -6,7 +6,6 @@ import atticDining1 from "@/assets/photos/attic-dining-1.jpg";
 import atticDining2 from "@/assets/photos/attic-dining-2.jpg";
 import balconyCappuccino from "@/assets/photos/balcony-cappuccino.jpg";
 import balconyCoffeeView from "@/assets/photos/balcony-coffee-view.jpg";
-import balconyWinterView from "@/assets/photos/balcony-winter-view.jpg";
 import banquetGold from "@/assets/photos/banquet-gold.jpg";
 import banquetWhite from "@/assets/photos/banquet-white.jpg";
 import buildingGardenBench from "@/assets/photos/building-garden-bench.jpg";
@@ -21,6 +20,7 @@ import gardenPanorama2 from "@/assets/photos/garden-panorama-2.jpg";
 import gardenSummer from "@/assets/photos/garden-summer.jpg";
 import gym from "@/assets/photos/gym.jpg";
 import hammam from "@/assets/photos/hammam.jpg";
+import heroWinter from "@/assets/photos/hero-winter.jpg";
 import hydrotherapy from "@/assets/photos/hydrotherapy.jpg";
 import kidsPoolJacuzzi from "@/assets/photos/kids-pool-jacuzzi.jpg";
 import kidsPool from "@/assets/photos/kids-pool.jpg";
@@ -44,6 +44,7 @@ import sunsetGardenView from "@/assets/photos/sunset-garden-view.jpg";
 import tennisCourt from "@/assets/photos/tennis-court.jpg";
 import terraceBuildingSummer from "@/assets/photos/terrace-building-summer.jpg";
 import terraceCovered from "@/assets/photos/terrace-covered.jpg";
+import valleyWinter from "@/assets/photos/valley-winter.jpg";
 import viewMountainsEntrance from "@/assets/photos/view-mountains-entrance.jpg";
 import vipDining1 from "@/assets/photos/vip-dining-1.jpg";
 import vipDining2 from "@/assets/photos/vip-dining-2.jpg";
@@ -58,7 +59,6 @@ export const photos = {
   atticDining2,
   balconyCappuccino,
   balconyCoffeeView,
-  balconyWinterView,
   banquetGold,
   banquetWhite,
   buildingGardenBench,
@@ -73,6 +73,7 @@ export const photos = {
   gardenSummer,
   gym,
   hammam,
+  heroWinter,
   hydrotherapy,
   kidsPoolJacuzzi,
   kidsPool,
@@ -96,6 +97,7 @@ export const photos = {
   tennisCourt,
   terraceBuildingSummer,
   terraceCovered,
+  valleyWinter,
   viewMountainsEntrance,
   vipDining1,
   vipDining2,
