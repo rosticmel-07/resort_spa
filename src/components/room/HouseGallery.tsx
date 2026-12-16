@@ -5,7 +5,6 @@ import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/i18n/client";
 import { roomBySlug, type RoomSlug } from "@/data/rooms";
-import Parallax from "../Parallax";
 import { useSlider } from "../useSlider";
 import styles from "./HouseGallery.module.css";
 
@@ -14,7 +13,8 @@ export default function HouseGallery({ slug }: { slug: RoomSlug }) {
   const room = roomBySlug(slug)!;
   const images = room.gallery;
   const [open, setOpen] = useState<number | null>(null);
-  const [track, slide] = useSlider<HTMLDivElement>();
+  const [track, slide, edge, move] = useSlider<HTMLDivElement>();
+  const fits = edge.atStart && edge.atEnd;
   const swipeX = useRef<number | null>(null);
 
   const close = useCallback(() => setOpen(null), []);
@@ -40,23 +40,46 @@ export default function HouseGallery({ slug }: { slug: RoomSlug }) {
     };
   }, [open, close, step]);
 
-  const label = (i: number) => `${room.name[locale]}, ${t.room.gallery.toLowerCase()} ${i + 1} / ${images.length}`;
+  const label = (i: number) => `${room.name[locale]}, ${t.room.photo} ${i + 1} / ${images.length}`;
 
   return (
     <section className={styles.section} aria-labelledby="gallery-title">
-      <div className="container">
-        <h2 id="gallery-title" className="visually-hidden">
+      <div className={`container ${styles.head}`}>
+        <h2 id="gallery-title" className="h2">
           {t.room.gallery}
         </h2>
-        <div ref={track} className={styles.grid}>
-          {images.map((src, i) => (
-            <button key={src.src} type="button" className={styles.item} onClick={() => setOpen(i)} aria-label={label(i)}>
-              <Parallax className={styles.frame} amount={10}>
-                <Image src={src} alt="" fill sizes="(min-width: 1200px) 50vw, 100vw" placeholder="blur" />
-              </Parallax>
+        {!fits && (
+          <div className={styles.arrows}>
+            <button type="button" onClick={() => move(-1)} disabled={edge.atStart} aria-label={t.room.prevPhoto}>
+              <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
             </button>
-          ))}
-        </div>
+            <button type="button" onClick={() => move(1)} disabled={edge.atEnd} aria-label={t.room.nextPhoto}>
+              <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div ref={track} className={styles.track}>
+        {images.map((src, i) => (
+          <button
+            key={src.src}
+            type="button"
+            className={styles.item}
+            style={{ ["--ratio" as string]: src.width / src.height }}
+            onClick={() => setOpen(i)}
+            aria-label={label(i)}
+          >
+            <Image src={src} alt="" fill sizes="(min-width: 1200px) 440px, (min-width: 768px) 360px, 80vw" placeholder="blur" />
+          </button>
+        ))}
+      </div>
+
+      <div className="container">
         <p className={styles.meter} aria-hidden="true">
           {slide + 1} / {images.length}
           <i style={{ ["--p" as string]: (slide + 1) / images.length }} />
@@ -86,13 +109,26 @@ export default function HouseGallery({ slug }: { slug: RoomSlug }) {
               <span className={styles.counter}>
                 {open + 1} / {images.length}
               </span>
+              <div className={styles.thumbs}>
+                {images.map((src, i) => (
+                  <button
+                    key={src.src}
+                    type="button"
+                    onClick={() => setOpen(i)}
+                    aria-label={label(i)}
+                    aria-current={i === open || undefined}
+                  >
+                    <Image src={src} alt="" fill sizes="64px" />
+                  </button>
+                ))}
+              </div>
               <div className={styles.buttons}>
-                <button type="button" onClick={() => step(-1)} aria-label={t.booking.prev}>
+                <button type="button" onClick={() => step(-1)} aria-label={t.room.prevPhoto}>
                   <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   </svg>
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label={t.booking.next}>
+                <button type="button" onClick={() => step(1)} aria-label={t.room.nextPhoto}>
                   <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   </svg>

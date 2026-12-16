@@ -365,8 +365,8 @@ const specs: Spec[] = [
 ];
 
 export const rooms: Room[] = specs.map((s) => {
-  const [cover, ...gallery] = roomPhotos[s.slug];
-  return { ...s, cover, gallery };
+  const gallery = roomPhotos[s.slug];
+  return { ...s, cover: gallery[0], gallery };
 });
 
 /** The short list for the home page. */

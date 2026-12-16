@@ -11,7 +11,6 @@ import family2 from "@/assets/photos/rooms/family-2.jpg";
 import family3 from "@/assets/photos/rooms/family-3.jpg";
 import family4 from "@/assets/photos/rooms/family-4.jpg";
 import family5 from "@/assets/photos/rooms/family-5.jpg";
-import family6 from "@/assets/photos/rooms/family-6.jpg";
 import suiteBalcony1 from "@/assets/photos/rooms/suite-balcony-1.jpg";
 import suiteBalcony2 from "@/assets/photos/rooms/suite-balcony-2.jpg";
 import suiteBalcony3 from "@/assets/photos/rooms/suite-balcony-3.jpg";
@@ -23,13 +22,11 @@ import suite2 from "@/assets/photos/rooms/suite-2.jpg";
 import suite3 from "@/assets/photos/rooms/suite-3.jpg";
 import suite4 from "@/assets/photos/rooms/suite-4.jpg";
 import suite5 from "@/assets/photos/rooms/suite-5.jpg";
-import suite6 from "@/assets/photos/rooms/suite-6.jpg";
 import juniorSuite1 from "@/assets/photos/rooms/junior-suite-1.jpg";
 import juniorSuite2 from "@/assets/photos/rooms/junior-suite-2.jpg";
 import juniorSuite3 from "@/assets/photos/rooms/junior-suite-3.jpg";
 import juniorSuite4 from "@/assets/photos/rooms/junior-suite-4.jpg";
 import juniorSuite5 from "@/assets/photos/rooms/junior-suite-5.jpg";
-import juniorSuite6 from "@/assets/photos/rooms/junior-suite-6.jpg";
 import single21 from "@/assets/photos/rooms/single-2-1.jpg";
 import single22 from "@/assets/photos/rooms/single-2-2.jpg";
 import single23 from "@/assets/photos/rooms/single-2-3.jpg";
@@ -72,10 +69,10 @@ import standard25 from "@/assets/photos/rooms/standard-2-5.jpg";
 /** Real room photos from the client, the first one of each category is its cover. */
 export const roomPhotos = {
   "apartment": [apartment1, apartment2, apartment3, apartment4, apartment5, apartment6, apartment7],
-  "family": [family1, family2, family3, family4, family5, family6],
+  "family": [family1, family2, family3, family4, family5],
   "suite-balcony": [suiteBalcony1, suiteBalcony2, suiteBalcony3, suiteBalcony4, suiteBalcony5, suiteBalcony6],
-  "suite": [suite1, suite2, suite3, suite4, suite5, suite6],
-  "junior-suite": [juniorSuite1, juniorSuite2, juniorSuite3, juniorSuite4, juniorSuite5, juniorSuite6],
+  "suite": [suite1, suite2, suite3, suite4, suite5],
+  "junior-suite": [juniorSuite1, juniorSuite2, juniorSuite3, juniorSuite4, juniorSuite5],
   "single-2": [single21, single22, single23, single24],
   "single-1": [single11, single12, single13, single14],
   "superior-1": [superior11, superior12, superior13, superior14, superior15],
